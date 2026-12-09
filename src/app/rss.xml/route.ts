@@ -29,9 +29,9 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(SITE.name)} — Writing</title>
+    <title>${escapeXml(SITE.name)} — Field Notes</title>
     <link>${SITE.siteUrl}/blog</link>
-    <description>${escapeXml(SITE.bio)}</description>
+    <description>Engineering notes, machine learning lessons, and software craft by ${escapeXml(SITE.name)}.</description>
     <language>en</language>
     <atom:link href="${SITE.siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
     ${items}

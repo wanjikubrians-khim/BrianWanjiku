@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { formatPostDate, getAllPosts, getPostBySlug } from "@/lib/blog";
 
 interface PageProps {
@@ -39,45 +39,29 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <article className="mx-auto max-w-3xl px-4 pb-24 pt-16 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-3xl px-5 pb-24 pt-14 sm:px-8">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 text-xs text-zinc-400 transition-colors hover:text-white"
+        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#57534e] transition-colors hover:text-[#141312]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>All articles</span>
       </Link>
 
-      <header className="mt-6 border-b border-white/[0.08] pb-8">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
+      <header className="mt-8 border-b border-[#141312]/15 pb-8">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#78716c]">
           <time dateTime={post.date}>{formatPostDate(post.date)}</time>
           <span>·</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock className="h-3 w-3" />
-            {post.readingTimeMinutes} min read
-          </span>
+          <span>{post.readingTimeMinutes} min read</span>
         </div>
 
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#141312] sm:text-5xl">
           {post.title}
         </h1>
 
-        <p className="mt-4 text-base leading-relaxed text-zinc-400">
+        <p className="mt-4 text-base leading-relaxed text-[#57534e]">
           {post.description}
         </p>
-
-        {post.tags.length > 0 && (
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-zinc-400"
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
-        )}
       </header>
 
       <div
@@ -85,10 +69,10 @@ export default async function BlogPostPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: post.contentHtml }}
       />
 
-      <div className="mt-16 border-t border-white/[0.08] pt-8">
+      <div className="mt-16 border-t border-[#141312]/15 pt-8">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-sm text-emerald-400 hover:text-emerald-300"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141312] hover:text-[#d9481f]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to all writing</span>
