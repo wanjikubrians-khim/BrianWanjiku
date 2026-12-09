@@ -39,27 +39,27 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-14 sm:px-8">
+    <article className="mx-auto max-w-3xl px-5 pb-24 pt-14 sm:px-6">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#57534e] transition-colors hover:text-[#141312]"
+        className="inline-flex items-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-[#0a0a0a]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>All articles</span>
       </Link>
 
-      <header className="mt-8 border-b border-[#141312]/15 pb-8">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#78716c]">
+      <header className="mt-8 border-b border-black/[0.06] pb-8">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-400">
           <time dateTime={post.date}>{formatPostDate(post.date)}</time>
           <span>·</span>
           <span>{post.readingTimeMinutes} min read</span>
         </div>
 
-        <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#141312] sm:text-5xl">
+        <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.03em] text-[#0a0a0a] sm:text-4xl">
           {post.title}
         </h1>
 
-        <p className="mt-4 text-base leading-relaxed text-[#57534e]">
+        <p className="mt-3 text-base leading-relaxed text-neutral-500">
           {post.description}
         </p>
       </header>
@@ -69,10 +69,10 @@ export default async function BlogPostPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: post.contentHtml }}
       />
 
-      <div className="mt-16 border-t border-[#141312]/15 pt-8">
+      <div className="mt-16 border-t border-black/[0.06] pt-8">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141312] hover:text-[#d9481f]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0070f3] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to all writing</span>

@@ -6,65 +6,62 @@ import { formatPostDate, getAllPosts } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Field notes on shipping machine learning systems, dependable engineering tools, and building products.",
+    "Notes on shipping machine learning systems, dependable engineering tools, and building products.",
 };
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="mx-auto max-w-4xl px-5 pb-24 pt-14 sm:px-8">
+    <div className="mx-auto max-w-3xl px-5 pb-24 pt-14 sm:px-6">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#57534e] transition-colors hover:text-[#141312]"
+        className="inline-flex items-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-[#0a0a0a]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Home</span>
       </Link>
 
-      <div className="mt-8 flex flex-col justify-between gap-4 border-b border-[#141312]/15 pb-8 sm:flex-row sm:items-end">
+      <div className="mt-8 flex flex-col justify-between gap-4 border-b border-black/[0.06] pb-8 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-4xl font-medium tracking-[-0.03em] text-[#141312] sm:text-5xl">
-            Field{" "}
-            <span className="font-serif font-normal italic text-[#d9481f]">
-              notes
-            </span>
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[#0a0a0a] sm:text-4xl">
+            Writing
           </h1>
-          <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#57534e]">
-            Honest notes on shipping machine learning systems, choosing boring
+          <p className="mt-2 max-w-lg text-sm text-neutral-500">
+            Practical notes on shipping machine learning models, choosing boring
             tools that last, and building software.
           </p>
         </div>
 
         <a
           href="/rss.xml"
-          className="font-mono text-xs uppercase tracking-wider text-[#57534e] underline decoration-[#141312]/30 underline-offset-4 hover:text-[#141312]"
+          className="text-xs font-medium text-[#0070f3] hover:underline"
         >
           RSS Feed ↗
         </a>
       </div>
 
-      <div className="divide-y divide-[#141312]/12">
+      <div className="divide-y divide-black/[0.06]">
         {posts.map((post) => (
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group block py-8"
+            className="group block py-7"
           >
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#78716c]">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-400">
               <time dateTime={post.date}>{formatPostDate(post.date)}</time>
               <span>·</span>
               <span>{post.readingTimeMinutes} min read</span>
             </div>
 
-            <div className="mt-2.5 flex items-baseline justify-between gap-4">
-              <h2 className="text-2xl font-medium tracking-tight text-[#141312] transition-colors group-hover:text-[#d9481f]">
+            <div className="mt-2 flex items-baseline justify-between gap-4">
+              <h2 className="text-lg font-semibold tracking-tight text-[#0a0a0a] transition-colors group-hover:text-[#0070f3]">
                 {post.title}
               </h2>
-              <ArrowUpRight className="h-5 w-5 shrink-0 text-[#57534e] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d9481f]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0a0a0a]" />
             </div>
 
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534e]">
+            <p className="mt-1.5 text-sm leading-relaxed text-neutral-500">
               {post.excerpt}
             </p>
           </Link>

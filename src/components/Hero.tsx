@@ -1,83 +1,66 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SITE } from "@/data/portfolio";
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-20 pt-12 sm:px-8 sm:pt-16 lg:px-12 lg:pb-28 lg:pt-20">
-      {/* Hairline Meta Strip */}
-      <div className="mb-12 flex flex-wrap items-center justify-between gap-3 border-b border-[#141312]/12 pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#57534e]">
-        <span>Nairobi, Kenya · Remote Worldwide</span>
-        <span>Founder, KHIM-TECH</span>
-        <span className="hidden sm:inline">Next.js · Python · Data &amp; AI</span>
-      </div>
-
-      {/* Asymmetric Editorial Split */}
-      <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* Left: Massive Typography + Pitch */}
-        <div className="lg:col-span-8">
-          <h1 className="text-[2.65rem] font-medium leading-[1.03] tracking-[-0.035em] text-[#141312] sm:text-6xl lg:text-[5rem]">
-            I build{" "}
-            <span className="font-serif font-normal italic text-[#d9481f]">
-              products
-            </span>{" "}
-            that ship — and{" "}
-            <span className="font-serif font-normal italic">data systems</span>{" "}
-            that hold up.
-          </h1>
-
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-[#44403c] sm:text-lg">
-            Full-stack software engineer and statistician. I take raw ideas,
-            stalled repositories, and messy data pipelines from Figma or Jupyter
-            into fast, reliable production software — built for real users.
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-sm bg-[#141312] px-6 py-3.5 text-sm font-medium text-[#f4f1ea] transition-colors hover:bg-[#d9481f]"
-            >
-              <span>See Selected Work</span>
-              <ArrowDownRight className="h-4 w-4" />
-            </Link>
-
-            <Link
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-sm border border-[#141312]/25 px-6 py-3.5 text-sm font-medium text-[#141312] transition-colors hover:border-[#141312] hover:bg-[#141312]/[0.04]"
-            >
-              <span>Hire Me / Project Takeover</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+    <section className="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8 lg:pb-28 lg:pt-28">
+      <div className="mx-auto max-w-3xl text-center">
+        {/* Clean Avatar Identity Chip */}
+        <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-black/[0.08] bg-[#f5f5f7] py-1.5 pl-1.5 pr-4">
+          <div className="relative h-6 w-6 overflow-hidden rounded-full">
+            <Image
+              src="/images/brian.jpeg"
+              alt="Brian Wanjiku"
+              fill
+              sizes="24px"
+              className="object-cover object-top"
+              priority
+            />
           </div>
+          <span className="text-xs font-medium text-[#0a0a0a]">
+            {SITE.name}
+          </span>
+          <span className="text-xs text-neutral-400">·</span>
+          <span className="text-xs text-neutral-500">
+            Founder, KHIM-TECH · Nairobi
+          </span>
         </div>
 
-        {/* Right: Framed Editorial Portrait */}
-        <div className="lg:col-span-4">
-          <figure className="ml-auto max-w-sm lg:max-w-none">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-[#141312]/12 bg-[#e7e3da]">
-              <Image
-                src="/images/brian.jpeg"
-                alt="Brian Wanjiku"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover object-top"
-              />
-            </div>
-            <figcaption className="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#57534e]">
-              <span>{SITE.name}</span>
-              <a
-                href={SITE.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-[#141312]/30 underline-offset-4 transition-colors hover:text-[#141312]"
-              >
-                @{SITE.handle}
-              </a>
-            </figcaption>
-          </figure>
+        {/* Crisp Apple/Vercel Display Headline */}
+        <h1 className="text-4xl font-semibold leading-[1.06] tracking-[-0.04em] text-[#0a0a0a] sm:text-6xl lg:text-[4.25rem]">
+          Full-stack products &amp; data systems, built to ship.
+        </h1>
+
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-500 sm:text-lg">
+          Software engineer and statistician. I take raw ideas, stalled
+          codebases, and messy data pipelines from concept to fast, production
+          software people actually use.
+        </p>
+
+        {/* Pill CTAs */}
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="#work"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0a0a0a] px-6 py-3 text-sm font-medium text-white transition-all hover:bg-neutral-800"
+          >
+            <span>View Selected Work</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+
+          <Link
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-full border border-black/[0.1] bg-[#f5f5f7] px-6 py-3 text-sm font-medium text-[#0a0a0a] transition-colors hover:bg-neutral-200/70"
+          >
+            <span>Hire Me or Hand Over a Project</span>
+          </Link>
         </div>
+
+        {/* Quiet Stack Line */}
+        <p className="mt-12 font-mono text-[11px] tracking-wide text-neutral-400">
+          Next.js · TypeScript · Python · Supabase · R · Docker · Pesapal / M-Pesa
+        </p>
       </div>
     </section>
   );

@@ -1,56 +1,54 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ENDORSEMENTS, SERVICES } from "@/data/portfolio";
 
 export function ServicesSection() {
   return (
-    <section id="services" className="bg-[#121110] text-[#f4f1ea]">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-        {/* Top Row */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#d9481f]">
-              How I Can Help
-            </p>
-            <h2 className="mt-4 text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#f4f1ea] sm:text-5xl lg:text-6xl">
-              Bring me in when it needs to{" "}
-              <span className="font-serif font-normal italic text-[#e5d5c5]">
-                actually ship.
-              </span>
+    <section id="services" className="border-y border-black/[0.06] bg-[#f5f5f7]">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="max-w-xl">
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[#0a0a0a] sm:text-4xl">
+              Bring me in when it needs to ship.
             </h2>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-500 sm:text-base">
+              Whether you need a product built from zero, a stalled codebase
+              rescued, or a data model moved into production.
+            </p>
           </div>
 
-          <div className="lg:col-span-4 lg:text-right">
-            <Link
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-sm bg-[#f4f1ea] px-6 py-3.5 text-sm font-medium text-[#121110] transition-colors hover:bg-[#d9481f] hover:text-[#f4f1ea]"
-            >
-              <span>Discuss Your Project</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
+          <Link
+            href="#contact"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-[#0a0a0a] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-neutral-800"
+          >
+            <span>Discuss a Project</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
-        {/* 3 Capabilities Columns */}
-        <div className="mt-16 grid grid-cols-1 gap-10 border-t border-[#f4f1ea]/15 pt-12 md:grid-cols-3 lg:gap-12">
+        {/* 3 Crisp White Cards on Silver Stage */}
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           {SERVICES.map((service) => (
-            <div key={service.number} className="flex flex-col justify-between">
+            <div
+              key={service.number}
+              className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-6 shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
+            >
               <div>
-                <span className="font-mono text-xs text-[#d9481f]">
+                <span className="font-mono text-xs text-neutral-400">
                   {service.number}
                 </span>
-                <h3 className="mt-4 text-xl font-medium tracking-tight text-[#f4f1ea]">
+                <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#0a0a0a]">
                   {service.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#a8a29e]">
+                <p className="mt-2.5 text-sm leading-relaxed text-neutral-500">
                   {service.description}
                 </p>
               </div>
 
-              <ul className="mt-8 space-y-2.5 border-t border-[#f4f1ea]/10 pt-5 text-xs text-[#d6d3cb]">
+              <ul className="mt-6 space-y-2 border-t border-black/[0.06] pt-4 text-xs text-neutral-600">
                 {service.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#d9481f]" />
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#0070f3]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -59,15 +57,18 @@ export function ServicesSection() {
           ))}
         </div>
 
-        {/* Subtle Client Proof Strip */}
-        <div className="mt-20 grid grid-cols-1 gap-8 border-t border-[#f4f1ea]/15 pt-12 md:grid-cols-3">
+        {/* Clean Client Proof Row */}
+        <div className="mt-12 grid grid-cols-1 gap-6 border-t border-black/[0.06] pt-10 md:grid-cols-3">
           {ENDORSEMENTS.map((item) => (
             <figure key={item.author}>
-              <blockquote className="font-serif text-xl leading-snug text-[#f4f1ea]/90">
+              <blockquote className="text-sm leading-relaxed text-neutral-700">
                 &ldquo;{item.quote}&rdquo;
               </blockquote>
-              <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-wider text-[#a8a29e]">
-                {item.author} — {item.role}
+              <figcaption className="mt-3 text-xs font-medium text-[#0a0a0a]">
+                {item.author}{" "}
+                <span className="font-normal text-neutral-400">
+                  · {item.role}
+                </span>
               </figcaption>
             </figure>
           ))}

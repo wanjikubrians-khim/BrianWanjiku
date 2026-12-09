@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { SITE } from "@/data/portfolio";
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
-  { label: "Background", href: "/#background" },
+  { label: "Experience", href: "/#experience" },
   { label: "Writing", href: "/blog" },
 ];
 
@@ -16,47 +16,47 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#141312]/10 bg-[#f4f1ea]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+    <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="text-sm font-semibold tracking-tight text-[#141312] transition-opacity hover:opacity-75"
+          className="text-sm font-semibold tracking-tight text-[#0a0a0a]"
         >
           {SITE.name}
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-[#57534e] transition-colors hover:text-[#141312]"
+              className="text-[13px] text-neutral-500 transition-colors hover:text-[#0a0a0a]"
             >
               {item.label}
             </Link>
           ))}
+        </nav>
+
+        <div className="flex items-center gap-4">
           <a
             href={SITE.resumeUrl}
             download
-            className="text-sm text-[#57534e] transition-colors hover:text-[#141312]"
+            className="hidden text-[13px] text-neutral-500 transition-colors hover:text-[#0a0a0a] sm:inline-block"
           >
             Resume
           </a>
-        </nav>
 
-        <div className="flex items-center gap-3">
           <Link
             href="/#contact"
-            className="hidden items-center gap-1.5 rounded-sm bg-[#141312] px-4 py-2 text-xs font-medium tracking-wide text-[#f4f1ea] transition-colors hover:bg-[#d9481f] sm:inline-flex"
+            className="hidden rounded-full bg-[#0a0a0a] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-neutral-800 sm:inline-flex"
           >
-            <span>Hire Me</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            Hire Me
           </Link>
 
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center border border-[#141312]/15 text-[#141312] md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-black/10 text-[#0a0a0a] md:hidden"
             aria-label="Toggle menu"
             aria-expanded={open}
           >
@@ -66,14 +66,14 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-[#141312]/10 bg-[#f4f1ea] px-5 py-5 md:hidden">
+        <div className="border-t border-black/[0.06] bg-white px-5 py-4 md:hidden">
           <nav className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="py-1 text-base text-[#141312]"
+                className="text-sm text-neutral-700"
               >
                 {item.label}
               </Link>
@@ -82,17 +82,16 @@ export function Navbar() {
               href={SITE.resumeUrl}
               download
               onClick={() => setOpen(false)}
-              className="py-1 text-base text-[#57534e]"
+              className="text-sm text-neutral-500"
             >
               Resume (PDF)
             </a>
             <Link
               href="/#contact"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-sm bg-[#141312] px-4 py-3 text-sm font-medium text-[#f4f1ea]"
+              className="mt-1 inline-flex justify-center rounded-full bg-[#0a0a0a] px-4 py-2.5 text-sm font-medium text-white"
             >
-              <span>Hire Me</span>
-              <ArrowUpRight className="h-4 w-4" />
+              Hire Me
             </Link>
           </nav>
         </div>

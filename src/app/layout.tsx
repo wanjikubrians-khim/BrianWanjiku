@@ -1,27 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/portfolio";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const jakarta = Plus_Jakarta_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -32,7 +24,7 @@ export const metadata: Metadata = {
     template: `%s · ${SITE.name}`,
   },
   description:
-    "Software engineer, statistician, and founder of KHIM-TECH. Building full-stack products, project takeovers, and production data systems out of Nairobi.",
+    "Software engineer, statistician, and founder of KHIM-TECH. Building full-stack products, project takeovers, and production data systems.",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -55,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f1ea",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -64,11 +56,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="min-h-screen bg-[#f4f1ea] text-[#141312] font-sans antialiased selection:bg-[#141312] selection:text-[#f4f1ea]">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="min-h-screen bg-white text-[#0a0a0a] font-sans antialiased">
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">{children}</main>
